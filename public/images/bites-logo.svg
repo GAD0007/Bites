@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 60" role="img" aria-labelledby="title">
+  <title id="title">Bites</title>
+  <circle cx="30" cy="30" r="28" fill="#d9633a"/>
+  <path d="M22 14v12m6-12v12m6-12v12m-12 0h12v5a6 6 0 0 1-6 6v9" fill="none" stroke="#fffaf2" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="69" y="45" fill="#2b1d14" font-family="Arial, sans-serif" font-size="43" font-weight="800" letter-spacing="-2">bites</text>
+</svg>

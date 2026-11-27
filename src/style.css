@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: Manrope;
+  src: url(/fonts/manrope-latin.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@keyframes hero-fade {
+  from { opacity: 0.25; transform: scale(1.015); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.hero-slide-image {
+  animation: hero-fade 650ms ease-out;
+}
+
+.drawer {
+  overscroll-behavior: contain;
+}
+
+.drawer::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-base leading-relaxed text-espresso antialiased;
+    background: #f4f5f6;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid #3d4a1f;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      scroll-behavior: auto !important;
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+/* A few repeated pieces. Everything else is inline Tailwind in the JSX. */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-olive px-7 py-3 text-sm font-bold text-white transition hover:bg-olive-dark active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply min-h-11 rounded-full border border-espresso/15 px-6 py-3 text-sm font-semibold transition hover:bg-sand;
+  }
+  .pill {
+    @apply shrink-0 whitespace-nowrap rounded-full bg-sand px-5 py-2.5 text-sm font-semibold text-brown transition hover:brightness-95 aria-pressed:bg-olive aria-pressed:text-white;
+  }
+  .input {
+    @apply mt-1.5 block w-full rounded-2xl border border-espresso/15 bg-white px-4 py-3 text-base font-normal outline-none focus:border-olive;
+  }
+  .choice {
+    @apply mb-2 flex min-h-12 items-center gap-3 rounded-2xl border border-espresso/15 bg-white px-4 text-sm font-medium;
+  }
+  .choice:has(input:checked) {
+    @apply border-olive bg-[#f1f3e6];
+  }
+}
