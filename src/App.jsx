@@ -7,8 +7,6 @@ import "./style.css";
 const storageKey = "bites-v1";
 const exploreCategories = [
   { key: "All", label: "All", image: "ZnpPE4yCcXsfCZlTqHmlSAxDEh5tcjfIp13LOdqC.webp" },
-  { key: "Popular", label: "Popular", image: "3NehhjFHcYZhe7lV0kJd0JBZTq8sIb1fPJciun1L.webp", ids: [1, 4, 6] },
-  { key: "New", label: "New", image: "V4yYfywJ6baYPiMofbDXwZHJD63jCmUa8mjLtk52.webp", ids: [2, 5, 8] },
   { key: "Sandwiches", label: "Sandwiches", image: "e8SFfxHlTJv8PFeQkUHbNVMVjT5VYgPVHfvG4GBM-large.webp" },
   { key: "Inspired by FORNO", label: "Pizza", image: "bB0LMGyIRyrPg65snIPDEO0BRatYO5xEWU0FWShr-large.webp" },
   { key: "Green Bowls", label: "Healthy Bowls", image: "hvlsway87ihkDXklfgYbaflx9S1bADIrVGArZOjx-large.webp" },
@@ -238,14 +236,6 @@ export default function App() {
       });
     }
   }
-  function openFullMenu() {
-    if (!fullMenu) window.history.pushState(null, "", "/menu" + window.location.search);
-    setCategory("All");
-    setSearch("");
-    setSearchOpen(false);
-    setFullMenu(true);
-    window.scrollTo(0, 0);
-  }
   function returnToHome() {
     window.history.replaceState(null, "", "/" + window.location.search);
     setFullMenu(false);
@@ -307,7 +297,6 @@ export default function App() {
             <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h1 className="text-2xl font-extrabold tracking-tight md:text-4xl">{category === "All" ? "Full Menu" : activeListTitle}</h1>
-                <p className="mt-1 font-semibold text-muted">{fullMenuMatches.length} {fullMenuMatches.length === 1 ? "item" : "items"}</p>
               </div>
               <button onClick={returnToHome} className="inline-flex items-center gap-2 rounded-lg bg-[#c44f2c] px-4 py-2.5 text-sm font-bold text-white">← Back to home</button>
             </div>
@@ -363,11 +352,7 @@ export default function App() {
 
         <section className="mt-4 scroll-mt-24 md:mt-6" id="dishes">
           <div className="mb-4 flex items-start justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-extrabold tracking-tight md:text-4xl">{activeListTitle}</h2>
-              <p className="mt-1 font-semibold text-muted">{matches.length} {matches.length === 1 ? "item" : "items"}</p>
-            </div>
-            <button onClick={openFullMenu} className="inline-flex items-center gap-2 rounded-lg bg-[#c44f2c] px-4 py-2.5 text-sm font-bold text-white">Full menu <span className="text-xl">→</span></button>
+            <h2 className="text-2xl font-extrabold tracking-tight md:text-4xl">{activeListTitle}</h2>
           </div>
           <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4">
             {matches.map((item) => (
