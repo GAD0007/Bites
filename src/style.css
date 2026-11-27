@@ -32,7 +32,8 @@
   }
   body {
     @apply font-sans text-base leading-relaxed text-espresso antialiased;
-    background: #f4f5f6;
+    background: #fff3f6;
+    accent-color: #c44f2c;
   }
   body:has(dialog[open]) {
     overflow: hidden;
@@ -44,7 +45,7 @@
     cursor: default;
   }
   :focus-visible {
-    outline: 2px solid #3d4a1f;
+    outline: 2px solid #c44f2c;
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -59,7 +60,7 @@
 /* A few repeated pieces. Everything else is inline Tailwind in the JSX. */
 @layer components {
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-olive px-7 py-3 text-sm font-bold text-white transition hover:bg-olive-dark active:scale-[0.98];
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-olive px-4 py-3 text-sm font-bold text-white transition hover:bg-olive-dark active:scale-[0.98];
   }
   .btn-ghost {
     @apply min-h-11 rounded-full border border-espresso/15 px-6 py-3 text-sm font-semibold transition hover:bg-sand;
@@ -74,6 +75,6 @@
     @apply mb-2 flex min-h-12 items-center gap-3 rounded-2xl border border-espresso/15 bg-white px-4 text-sm font-medium;
   }
   .choice:has(input:checked) {
-    @apply border-olive bg-[#f1f3e6];
+    @apply border-olive bg-[#ffe4ec];
   }
 }

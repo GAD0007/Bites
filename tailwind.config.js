@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: "#f6f1e8",
-        paper: "#fffaf2",
-        sand: "#ebe3d4",
+        cream: "#fff3f6",
+        paper: "#fff9fa",
+        sand: "#ffe4ec",
         espresso: "#2b1d14",
         brown: "#5c4230",
         muted: "#7a6a5c",
-        terracotta: "#d9633a",
-        olive: { DEFAULT: "#3d4a1f", dark: "#2f3a17" },
+        terracotta: "#c44f2c",
+        olive: { DEFAULT: "#c44f2c", dark: "#a83e20" },
       },
       fontFamily: {
         sans: ["Manrope", "Arial", "sans-serif"],

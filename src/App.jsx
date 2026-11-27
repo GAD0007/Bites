@@ -4,7 +4,7 @@ import { Modal, Details, Bag, Account, MobileMenu, Checkout, Receipt, subtotal }
 import { items, photos, sides, money } from "./menu";
 import "./style.css";
 
-const storageKey = "panu-v4";
+const storageKey = "bites-v1";
 const exploreCategories = [
   { key: "All", label: "All", image: "ZnpPE4yCcXsfCZlTqHmlSAxDEh5tcjfIp13LOdqC.webp" },
   { key: "Popular", label: "Popular", image: "3NehhjFHcYZhe7lV0kJd0JBZTq8sIb1fPJciun1L.webp", ids: [1, 4, 6] },
@@ -20,16 +20,16 @@ const exploreCategories = [
 
 function CategorySelector({ category, onSelect }) {
   return (
-    <div className="flex gap-4 overflow-x-auto pb-4 pt-1 [scrollbar-width:none] md:gap-6" aria-label="Filter menu by category">
+    <div className="flex gap-4 overflow-x-auto pb-3 pt-2 [scrollbar-width:none] md:gap-6" aria-label="Filter menu by category">
       {exploreCategories.map((option) => (
         <button
           key={option.key}
-          className="group flex w-[82px] shrink-0 flex-col items-center gap-2 text-center text-xs font-bold md:w-[92px] md:text-sm"
+          className="group flex w-[72px] shrink-0 flex-col items-center gap-2 text-center text-xs font-bold md:w-[92px] md:text-sm"
           aria-pressed={category === option.key}
           onClick={() => onSelect(option.key)}
         >
-          <span className={`grid h-[76px] w-[76px] place-items-center overflow-hidden rounded-full bg-[#fbe8e4] p-1.5 transition md:h-[88px] md:w-[88px] ${category === option.key ? "ring-4 ring-terracotta" : "group-hover:ring-2 group-hover:ring-terracotta/40"}`}>
-            <img className="h-full w-full rounded-full object-cover" src={`/images/${option.image}`} alt="" />
+          <span className={`grid h-[64px] w-[64px] place-items-center overflow-hidden rounded-full bg-[#ffe4ec] p-1.5 transition md:h-[88px] md:w-[88px] ${category === option.key ? "ring-2 ring-terracotta" : "group-hover:ring-2 group-hover:ring-terracotta/40"}`}>
+            {["Inspired by FORNO", "Breakfast", "Sweet Treats", "Vegetarian", "Spicy"].includes(option.key) ? <span aria-hidden="true" className="text-3xl">{{"Inspired by FORNO":"🍕", Breakfast:"🥞", "Sweet Treats":"🍰", Vegetarian:"🥬", Spicy:"🌶️"}[option.key]}</span> : <img className="h-full w-full rounded-full object-cover" src={`/images/${option.image}`} alt="" loading="lazy" />}
           </span>
           <span className="leading-tight">{option.label}</span>
         </button>
@@ -40,7 +40,7 @@ function CategorySelector({ category, onSelect }) {
 
 function readBag() {
   try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    const stored = JSON.parse(localStorage.getItem(storageKey) ?? localStorage.getItem("panu-v4") ?? "[]");
     return Array.isArray(stored)
       ? stored.filter(
           (line) =>
@@ -62,7 +62,7 @@ function readBag() {
 
 function readDeliveryLocation() {
   try {
-    return localStorage.getItem("panu-delivery-location") || "Lekki, Lagos";
+    return localStorage.getItem("bites-delivery-location") ?? localStorage.getItem("panu-delivery-location") ?? "Lekki, Lagos";
   } catch {
     return "Lekki, Lagos";
   }
@@ -77,34 +77,35 @@ function productIndexFromPath(pathname) {
 
 function ProductCard({ item, index, onSelect }) {
   return (
-    <article className="group min-w-0">
+    <article className="group flex min-w-0 flex-col">
       <button
-        className="relative block aspect-square w-full overflow-hidden rounded-xl bg-[#f0efed]"
+        className="relative block aspect-square w-full overflow-hidden rounded-xl bg-[#ffe4ec]"
         onClick={() => onSelect(index)}
         aria-label={"View " + item.name}
       >
-        {index === 1 && <span className="absolute left-2 top-2 z-10 rounded-full bg-[#54e996] px-3 py-1 text-xs font-bold text-[#07572b]">NEW</span>}
-        {index === 3 && <span className="absolute left-2 top-2 z-10 rounded-full bg-[#ff4775] px-3 py-1 text-xs font-bold text-white">-15%</span>}
+        {index === 1 && <span className="absolute left-2 top-2 z-10 rounded-full bg-[#ffe4ec] px-3 py-1 text-xs font-bold text-[#a83e20]">NEW</span>}
+        {index === 3 && <span className="absolute left-2 top-2 z-10 rounded-full bg-[#b72c61] px-3 py-1 text-xs font-bold text-white">-15%</span>}
         <img
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           src={"/images/" + photos[index]}
           alt={item.name}
+          loading="lazy"
         />
       </button>
-      <div className="pt-3">
+      <div className="flex flex-1 flex-col pt-2.5">
         <button
-          className="block text-left text-sm font-bold leading-snug md:text-base"
+          className="min-h-[3em] text-left text-sm font-bold leading-snug md:text-base"
           onClick={() => onSelect(index)}
         >
           {item.name}
         </button>
-        <button
-          className="mt-3 inline-flex min-h-9 items-center gap-3 rounded-lg bg-[#ffe7ed] px-3 py-1.5 text-sm font-bold text-black transition hover:bg-[#ffd4df] active:scale-95"
+        <div className="mt-auto flex items-center justify-between gap-1 pt-2"><span className="text-sm font-extrabold md:text-base">{money(item.price)}</span><button
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-terracotta text-white transition hover:brightness-90 active:scale-95"
           aria-label={"Customise " + item.name}
           onClick={() => onSelect(index)}
         >
-          {money(item.price)} <span className="text-2xl font-light leading-none text-[#ff4775]">+</span>
-        </button>
+          <span className="text-2xl font-light leading-none">+</span>
+        </button></div>
       </div>
     </article>
   );
@@ -155,17 +156,17 @@ export default function App() {
         .includes(search.trim().toLowerCase()),
   );
   const activeListTitle =
-    category === "All" ? "All" : selectedCategory?.label || "Full Menu";
+    category === "All" ? "Find your next bite." : selectedCategory?.label || "Full Menu";
   function showItem(i) {
     if (selectedProductIndex === null) setProductReturnToMenu(fullMenu);
-    window.history.pushState(null, "", "/product/" + items[i].id);
+    window.history.pushState(null, "", "/product/" + items[i].id + window.location.search);
     setSelectedProductIndex(i);
     setFullMenu(false);
     window.scrollTo(0, 0);
   }
   function returnFromProduct() {
     const returnToMenu = productReturnToMenu;
-    window.history.replaceState(null, "", returnToMenu ? "/menu" : "/");
+    window.history.replaceState(null, "", (returnToMenu ? "/menu" : "/") + window.location.search);
     setSelectedProductIndex(null);
     setFullMenu(returnToMenu);
     window.scrollTo(0, 0);
@@ -173,7 +174,7 @@ export default function App() {
   function changeDeliveryLocation(nextLocation) {
     setDeliveryLocation(nextLocation);
     try {
-      localStorage.setItem("panu-delivery-location", nextLocation);
+      localStorage.setItem("bites-delivery-location", nextLocation);
     } catch {
       /* Storage may be unavailable. */
     }
@@ -190,7 +191,7 @@ export default function App() {
     const path = window.location.pathname.replace(/\/+$/, "");
     const openingMenuPage = path.startsWith("/product/");
     if (openingMenuPage) {
-      window.history.pushState(null, "", "/menu");
+      window.history.pushState(null, "", "/menu" + window.location.search);
       setSelectedProductIndex(null);
       setFullMenu(true);
     } else {
@@ -219,7 +220,7 @@ export default function App() {
   }
   function submit(method) {
     setOrder({
-      ref: "PN-" + crypto.randomUUID().slice(0, 8).toUpperCase(),
+      ref: "BT-" + crypto.randomUUID().slice(0, 8).toUpperCase(),
       method,
       lines,
     });
@@ -238,7 +239,7 @@ export default function App() {
     }
   }
   function openFullMenu() {
-    if (!fullMenu) window.history.pushState(null, "", "/menu");
+    if (!fullMenu) window.history.pushState(null, "", "/menu" + window.location.search);
     setCategory("All");
     setSearch("");
     setSearchOpen(false);
@@ -246,7 +247,7 @@ export default function App() {
     window.scrollTo(0, 0);
   }
   function returnToHome() {
-    window.history.replaceState(null, "", "/");
+    window.history.replaceState(null, "", "/" + window.location.search);
     setFullMenu(false);
     window.scrollTo(0, 0);
   }
@@ -270,9 +271,9 @@ export default function App() {
         location={deliveryLocation}
         onLocationChange={changeDeliveryLocation}
       />
-      <main className="mx-auto w-[calc(100%-2rem)] max-w-[1240px] pb-24 md:pb-6">
+      <main className="mx-auto w-[calc(100%-2rem)] max-w-[1440px] pb-28 md:pb-6">
         {selectedProductIndex !== null ? (
-          <section className="mt-4 rounded-2xl bg-white p-5 md:p-8">
+          <section className="mt-3 md:mt-6 md:px-4">
             <button
               type="button"
               onClick={returnFromProduct}
@@ -281,14 +282,14 @@ export default function App() {
               <span aria-hidden="true">←</span> Back to menu
             </button>
             <div className="mt-4">
-              <Details index={selectedProductIndex} onAdd={add} />
+              <Details key={selectedProductIndex} index={selectedProductIndex} onAdd={add} />
             </div>
             {relatedProducts.length > 0 && (
               <section className="mt-10 border-t border-black/10 pt-8">
                 <h2 className="mb-5 text-2xl font-extrabold tracking-tight md:text-3xl">
                   You may also like
                 </h2>
-                <div className="grid grid-cols-2 gap-x-3 gap-y-8 max-[339px]:grid-cols-1 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4">
                   {relatedProducts.map((item) => (
                     <ProductCard
                       key={item.id}
@@ -302,13 +303,13 @@ export default function App() {
             )}
           </section>
         ) : fullMenu ? (
-          <section className="mt-9 scroll-mt-24 rounded-2xl bg-white p-5 md:p-7" id="full-menu">
-            <div className="mb-7 flex flex-wrap items-start justify-between gap-4">
+          <section className="mt-6 scroll-mt-24 md:mt-8" id="full-menu">
+            <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">{category === "All" ? "Full Menu" : activeListTitle}</h1>
+                <h1 className="text-2xl font-extrabold tracking-tight md:text-4xl">{category === "All" ? "Full Menu" : activeListTitle}</h1>
                 <p className="mt-1 font-semibold text-muted">{fullMenuMatches.length} {fullMenuMatches.length === 1 ? "item" : "items"}</p>
               </div>
-              <button onClick={returnToHome} className="inline-flex items-center gap-2 rounded-lg bg-[#171717] px-4 py-2.5 text-sm font-bold text-white">← Back to home</button>
+              <button onClick={returnToHome} className="inline-flex items-center gap-2 rounded-lg bg-[#c44f2c] px-4 py-2.5 text-sm font-bold text-white">← Back to home</button>
             </div>
             <div className="mb-5">
               <p className="font-bold">Browse by category</p>
@@ -326,7 +327,7 @@ export default function App() {
                 onChange={(e) => setSearch(e.target.value)}
               />
             )}
-            <div className="grid grid-cols-2 gap-x-3 gap-y-8 max-[339px]:grid-cols-1 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4">
               {fullMenuMatches.map((item) => (
                 <ProductCard key={item.id} item={item} index={items.indexOf(item)} onSelect={showItem} />
               ))}
@@ -336,10 +337,10 @@ export default function App() {
         ) : (
           <>
         <Hero />
-        <section className="mt-9 scroll-mt-24 rounded-2xl bg-white p-5 md:p-7" id="menu">
+        <section className="mt-6 scroll-mt-24 md:mt-8" id="menu">
           <div className="mb-5 flex items-center justify-between gap-4">
-            <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">Explore</h2>
-            <button onClick={openFullMenu} className="hidden items-center gap-2 rounded-lg bg-[#171717] px-4 py-2 text-sm font-bold text-white sm:inline-flex">Full menu <span className="text-xl">→</span></button>
+            <h2 className="text-2xl font-extrabold tracking-tight md:text-4xl">What are you craving?</h2>
+
           </div>
           {searchOpen && (
             <input
@@ -360,32 +361,30 @@ export default function App() {
           )}
         </section>
 
-        <section className="mt-7 scroll-mt-24 rounded-2xl bg-white p-5 md:p-7" id="dishes">
-          <div className="mb-7 flex items-start justify-between gap-4">
+        <section className="mt-4 scroll-mt-24 md:mt-6" id="dishes">
+          <div className="mb-4 flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">{activeListTitle}</h2>
+              <h2 className="text-2xl font-extrabold tracking-tight md:text-4xl">{activeListTitle}</h2>
               <p className="mt-1 font-semibold text-muted">{matches.length} {matches.length === 1 ? "item" : "items"}</p>
             </div>
-            <button onClick={openFullMenu} className="inline-flex items-center gap-2 rounded-lg bg-[#171717] px-4 py-2.5 text-sm font-bold text-white">Full menu <span className="text-xl">→</span></button>
+            <button onClick={openFullMenu} className="inline-flex items-center gap-2 rounded-lg bg-[#c44f2c] px-4 py-2.5 text-sm font-bold text-white">Full menu <span className="text-xl">→</span></button>
           </div>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-8 max-[339px]:grid-cols-1 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4">
             {matches.map((item) => (
               <ProductCard key={item.id} item={item} index={items.indexOf(item)} onSelect={showItem} />
             ))}
           </div>
           {!matches.length && <p className="py-6 text-muted">No dishes found.</p>}
-          <div className="mt-12 flex justify-center">
-            <button onClick={openFullMenu} className="inline-flex min-w-[240px] items-center justify-center gap-8 rounded-lg bg-[#171717] px-7 py-3.5 text-sm font-bold text-white">See full menu <span className="text-xl">→</span></button>
-          </div>
+
         </section>
           </>
         )}
         <SiteFooter />
       </main>
-      {count > 0 && (
+      {count > 0 && selectedProductIndex === null && !panel && (
         <button
           id="bar"
-          className="btn fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 justify-between px-6 shadow-xl shadow-espresso/30 md:hidden"
+          className="btn fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 justify-between px-6 shadow-md shadow-espresso/10 md:hidden"
           onClick={() => setPanel("bag")}
         >
           <span>
@@ -411,7 +410,7 @@ export default function App() {
               lines={lines}
               onChange={change}
               onCheckout={() => setPanel("checkout")}
-              onClose={close}
+              onClose={() => { setPanel(null); setSelectedProductIndex(null); setFullMenu(true); setCategory("All"); setSearch(""); setSearchOpen(false); window.history.pushState(null, "", "/menu" + window.location.search); window.scrollTo(0, 0); }}
             />
           )}
           {panel === "account" && <Account initialTab={accountTab} />}

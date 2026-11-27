@@ -22,7 +22,7 @@ export function Modal({ children, onClose, title }) {
     <dialog
       ref={ref}
       aria-label={title}
-      className="drawer fixed inset-y-0 right-0 m-0 ml-auto flex h-screen max-h-none w-full max-w-[440px] flex-col border-0 bg-white p-0 text-espresso shadow-2xl"
+      className="drawer fixed inset-y-0 right-0 m-0 ml-auto flex h-[100dvh] max-h-none w-full max-w-[440px] flex-col border-0 bg-cream p-0 text-espresso shadow-2xl"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -31,17 +31,17 @@ export function Modal({ children, onClose, title }) {
         if (e.target === ref.current) onClose();
       }}
     >
-      <div className="flex shrink-0 items-center justify-between border-b border-black/10 px-6 py-5">
+      <div className="flex shrink-0 items-center justify-between border-b border-black/10 px-4 py-3 sm:px-6">
         <h2 className="text-2xl font-extrabold tracking-tight">{title}</h2>
         <button
-          className="grid h-10 w-10 place-items-center rounded-full bg-[#f4f5f6] text-2xl transition hover:bg-sand"
+          className="grid h-10 w-10 place-items-center rounded-full bg-[#fff3f6] text-2xl transition hover:bg-sand"
           onClick={onClose}
           aria-label="Close"
         >
           ×
         </button>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto p-6">{children}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">{children}</div>
     </dialog>
   );
 }
@@ -54,16 +54,16 @@ function Quantity({ value, onChange, minimum = 0 }) {
         aria-label="Decrease quantity"
         disabled={value <= minimum}
         onClick={() => onChange(value - 1)}
-        className="grid h-full w-12 place-items-center text-xl transition hover:bg-sand disabled:opacity-40"
+        className="grid h-full w-11 place-items-center text-xl transition hover:bg-sand disabled:opacity-40"
       >
         −
       </button>
-      <b className="min-w-8 text-center text-sm">{value}</b>
+      <b className="min-w-6 text-center text-sm">{value}</b>
       <button
         type="button"
         aria-label="Increase quantity"
         onClick={() => onChange(value + 1)}
-        className="grid h-full w-12 place-items-center text-xl transition hover:bg-sand"
+        className="grid h-full w-11 place-items-center text-xl transition hover:bg-sand"
       >
         +
       </button>
@@ -86,11 +86,11 @@ export function Details({ index, onAdd }) {
     );
   }
   return (
-    <div className="grid gap-8 md:grid-cols-2 md:gap-10">
+    <div className="grid gap-4 md:grid-cols-2 md:gap-10">
       <div>
-        <div className="aspect-square max-h-[620px] overflow-hidden rounded-2xl bg-[#f0efed]">
+        <div className="h-[260px] md:h-auto md:aspect-square max-h-[620px] overflow-hidden rounded-2xl bg-[#ffe4ec]">
           <img
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
             src={"/images/" + photos[index]}
             alt={item.name}
           />
@@ -102,13 +102,13 @@ export function Details({ index, onAdd }) {
 
       <div>
         <p className="text-sm font-bold text-terracotta">{item.cat}</p>
-        <h1 className="mt-1 text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">
+        <h1 className="mt-1 text-2xl font-extrabold leading-tight tracking-tight md:text-4xl">
           {item.name}
         </h1>
         <p className="mt-3 text-xl font-extrabold">{money(item.price)}</p>
-        <p className="mt-4 leading-relaxed text-brown">{item.desc}</p>
+        <p className="mt-3 text-sm leading-relaxed text-brown md:text-base">{item.desc}</p>
         {(item.diet || item.cat === "Breakfast" || item.bread) && (
-          <p className="mt-3 text-sm font-semibold text-muted">
+          <p className="mt-3 rounded-xl bg-sand p-3 text-xs font-semibold text-muted">
             {[item.diet, item.cat === "Breakfast" && "Served daily from 8 AM to noon.", item.bread && "Served with house-made chips and dip."]
               .filter(Boolean)
               .join(" ")}
@@ -117,7 +117,7 @@ export function Details({ index, onAdd }) {
 
         {item.bread && (
           <fieldset className="mt-6 border-0 p-0">
-            <legend className="mb-2 text-sm font-extrabold">Choose your bread</legend>
+            <legend className="mb-2 text-sm font-extrabold">Choose your bread <span className="font-normal text-muted">· Required</span></legend>
             {["Bites Bread", "Focaccia"].map((b) => (
               <label className="choice" key={b}>
                 <input
@@ -134,7 +134,7 @@ export function Details({ index, onAdd }) {
 
         {["Sandwiches", "Inspired by FORNO"].includes(item.cat) && (
           <fieldset className="mt-5 border-0 p-0">
-            <legend className="mb-2 text-sm font-extrabold">Extra sides</legend>
+            <legend className="mb-2 text-sm font-extrabold">Extra sides <span className="font-normal text-muted">· Optional</span></legend>
             {sides.map(([name, price], i) => (
               <label className="choice" key={name}>
                 <input
@@ -143,7 +143,7 @@ export function Details({ index, onAdd }) {
                   onChange={() => toggle(i)}
                 />
                 <span className="flex-1">{name}</span>
-                <b>{money(price)}</b>
+                <b>+{money(price)}</b>
               </label>
             ))}
           </fieldset>
@@ -152,16 +152,16 @@ export function Details({ index, onAdd }) {
         <label className="mt-5 block text-sm font-extrabold">
           Special instructions
           <textarea
-            className="input min-h-20 resize-y"
+            className="input min-h-16 resize-y"
             rows="2"
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Optional"
           />
         </label>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-6 flex items-center gap-2 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:border-t max-md:border-terracotta/15 max-md:bg-cream max-md:px-3 max-md:pt-3 max-md:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <Quantity minimum={1} value={qty} onChange={setQty} />
-          <button type="button" className="btn flex-1" onClick={() => onAdd(line)}>
+          <button type="button" className="btn min-w-0 flex-1 px-2 text-xs sm:text-sm" onClick={() => onAdd(line)}>
             Add to bag · {money(unit(line) * qty)}
           </button>
         </div>
@@ -189,21 +189,21 @@ export function Bag({ lines, onChange, onCheckout, onClose }) {
         <>
           <div className="space-y-5">
             {lines.map((line) => (
-              <article className="flex gap-4 border-b border-black/10 pb-5" key={line.key}>
+              <article className="flex gap-3 border-b border-terracotta/15 pb-4" key={line.key}>
                 <img
                   src={"/images/" + photos[line.i]}
                   alt=""
-                  className="h-20 w-20 shrink-0 rounded-xl bg-[#f0efed] object-cover"
+                  className="h-16 w-16 shrink-0 rounded-xl bg-[#ffe4ec] object-cover"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="font-bold leading-snug">{items[line.i].name}</h3>
+                      <h3 className="text-sm font-bold leading-snug">{items[line.i].name}</h3>
                       <p className="mt-1 text-xs text-muted">{options(line) || "No added options"}</p>
                     </div>
                     <b className="shrink-0 text-sm">{money(unit(line) * line.qty)}</b>
                   </div>
-                  <div className="mt-3 flex items-center justify-between">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-1">
                     <Quantity value={line.qty} onChange={(n) => onChange(line.key, n)} />
                     <button
                       type="button"
@@ -217,13 +217,14 @@ export function Bag({ lines, onChange, onCheckout, onClose }) {
               </article>
             ))}
           </div>
-          <div className="mt-auto pt-8">
+          <button type="button" className="my-3 flex min-h-11 items-center justify-center gap-2 rounded-xl border border-terracotta/25 text-sm font-bold text-terracotta hover:bg-sand" onClick={onClose}>A few more bites? <span aria-hidden="true">→</span></button>
+          <div className="sticky bottom-0 mt-auto bg-cream pt-4 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
             <div className="flex items-center justify-between text-lg">
               <span className="font-semibold">Food subtotal</span>
               <b>{money(subtotal(lines))}</b>
             </div>
             <p className="mt-2 text-xs text-muted">Taxes and delivery fees excluded.</p>
-            <button type="button" className="mt-5 min-h-12 w-full rounded-xl bg-[#171717] px-5 text-sm font-extrabold text-white transition hover:bg-espresso" onClick={onCheckout}>
+            <button type="button" className="mt-5 min-h-12 w-full rounded-xl bg-[#c44f2c] px-5 text-sm font-extrabold text-white transition hover:bg-espresso" onClick={onCheckout}>
               Continue to checkout
             </button>
           </div>
@@ -231,7 +232,7 @@ export function Bag({ lines, onChange, onCheckout, onClose }) {
       ) : (
         <div className="flex min-h-[calc(100vh-8rem)] flex-col text-center">
           <div className="flex flex-1 flex-col items-center justify-center">
-            <span className="grid h-16 w-16 place-items-center rounded-full bg-[#f4f5f6]">
+            <span className="grid h-16 w-16 place-items-center rounded-full bg-[#fff3f6]">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
                 <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 8H6" />
                 <circle cx="10" cy="20" r="1" />
@@ -241,7 +242,7 @@ export function Bag({ lines, onChange, onCheckout, onClose }) {
             <h3 className="mt-3 max-w-[240px] text-2xl font-extrabold leading-tight">Your cart is empty</h3>
             <p className="mt-1 text-sm text-muted">Add something delicious to get started.</p>
           </div>
-          <button type="button" className="min-h-12 w-full rounded-xl bg-[#171717] px-5 text-sm font-extrabold text-white transition hover:bg-espresso" onClick={onClose}>
+          <button type="button" className="min-h-12 w-full rounded-xl bg-[#c44f2c] px-5 text-sm font-extrabold text-white transition hover:bg-espresso" onClick={onClose}>
             Browse menu
           </button>
         </div>
@@ -300,7 +301,7 @@ export function Account({ initialTab = "login" }) {
         {(tab === "registration" || loginMethod === "phone") && (
           <label className="mb-5 block text-sm font-bold">
             {tab === "registration" ? "Enter your phone number *" : "Phone number *"}
-            <div className="mt-1.5 flex overflow-hidden rounded-full border border-espresso/10 bg-[#f4f5f6] focus-within:border-olive">
+            <div className="mt-1.5 flex overflow-hidden rounded-full border border-espresso/10 bg-[#fff3f6] focus-within:border-olive">
               <span className="flex shrink-0 items-center px-4 text-sm font-bold">🇳🇬 +234</span>
               <input
                 className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm outline-none"
@@ -335,7 +336,7 @@ export function Account({ initialTab = "login" }) {
           </p>
         )}
         <p className="mb-5 text-xs text-muted">Demo form only. Don’t enter real account credentials.</p>
-        <button type="submit" className="mt-auto min-h-12 w-full rounded-xl bg-[#171717] px-5 text-sm font-extrabold text-white transition hover:bg-espresso">
+        <button type="submit" className="mt-auto min-h-12 w-full rounded-xl bg-[#c44f2c] px-5 text-sm font-extrabold text-white transition hover:bg-espresso">
           {tab === "registration" ? "Create Account" : "Login"}
         </button>
       </form>
@@ -370,7 +371,7 @@ export function MobileMenu({
       <div className="grid grid-cols-2 gap-2">
         <button
           type="button"
-          className="min-h-11 rounded-lg bg-[#171717] px-3 text-xs font-extrabold text-white"
+          className="min-h-11 rounded-lg bg-[#c44f2c] px-3 text-xs font-extrabold text-white"
           onClick={() => onAccount("login")}
         >
           Sign in
@@ -386,7 +387,7 @@ export function MobileMenu({
 
       <div className="mt-4">
         {editingLocation ? (
-          <form onSubmit={saveLocation} className="rounded-xl bg-[#f4f5f6] p-3">
+          <form onSubmit={saveLocation} className="rounded-xl bg-[#fff3f6] p-3">
             <label htmlFor="mobile-delivery-location" className="text-xs font-bold">
               Delivery zone
             </label>
@@ -408,7 +409,7 @@ export function MobileMenu({
         ) : (
           <button
             type="button"
-            className="flex min-h-11 w-full items-center justify-between rounded-xl bg-[#f4f5f6] px-3 text-left text-xs"
+            className="flex min-h-11 w-full items-center justify-between rounded-xl bg-[#fff3f6] px-3 text-left text-xs"
             onClick={() => setEditingLocation(true)}
           >
             <span className="flex min-w-0 items-center gap-2">
@@ -431,7 +432,7 @@ export function MobileMenu({
           onClick={() => setProductsOpen((open) => !open)}
         >
           Products
-          <span className={`grid h-7 w-7 place-items-center rounded-full bg-[#f4f5f6] transition-transform ${productsOpen ? "rotate-180" : ""}`} aria-hidden="true">
+          <span className={`grid h-7 w-7 place-items-center rounded-full bg-[#fff3f6] transition-transform ${productsOpen ? "rotate-180" : ""}`} aria-hidden="true">
             ⌄
           </span>
         </button>
@@ -484,7 +485,7 @@ export function Checkout({ lines, onOrder }) {
         {["Dine-in", "Pickup", "Delivery"].map((m) => (
           <button
             key={m}
-            className={`min-h-11 rounded-xl border text-sm font-semibold transition ${m === method ? "border-olive bg-[#f1f3e6] text-olive" : "border-espresso/15 hover:bg-sand"}`}
+            className={`min-h-11 rounded-xl border text-sm font-semibold transition ${m === method ? "border-olive bg-[#ffe4ec] text-olive" : "border-espresso/15 hover:bg-sand"}`}
             aria-pressed={m === method}
             onClick={() => setMethod(m)}
           >
@@ -556,19 +557,19 @@ export function Receipt({ order, onClose }) {
       <p className="mt-4 text-sm text-muted">
         {order.method} · Order reference {order.ref}
       </p>
-      <div className="my-6 rounded-xl bg-[#f4f5f6] p-4 text-left">
+      <div className="my-6 rounded-xl bg-[#fff3f6] p-4 text-left">
         <Summary lines={order.lines} />
         <strong className="mt-3 block">Food subtotal · {money(subtotal(order.lines))}</strong>
       </div>
       <div className="space-y-3 text-left" aria-live="polite">
         {["Order received", "Preparing", "Ready"].map((name, i) => (
-          <div className={`rounded-xl border p-3 text-sm font-semibold ${i <= stage ? "border-olive bg-[#f1f3e6] text-olive" : "border-espresso/10 text-muted"}`} key={name}>
+          <div className={`rounded-xl border p-3 text-sm font-semibold ${i <= stage ? "border-olive bg-[#ffe4ec] text-olive" : "border-espresso/10 text-muted"}`} key={name}>
             {i <= stage ? "✓" : "○"} {name}
           </div>
         ))}
       </div>
       <p className="mt-4 text-xs text-muted">Simulated order only.</p>
-      <button className="mt-6 min-h-12 w-full rounded-xl bg-[#171717] px-5 text-sm font-extrabold text-white" onClick={onClose}>
+      <button className="mt-6 min-h-12 w-full rounded-xl bg-[#c44f2c] px-5 text-sm font-extrabold text-white" onClick={onClose}>
         Continue shopping
       </button>
     </div>
